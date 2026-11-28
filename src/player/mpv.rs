@@ -521,6 +521,16 @@ impl Mpv {
                 let v = CString::new(*v)?;
                 (f.set_option_string)(h, k.as_ptr(), v.as_ptr());
             }
+            // Ép giới hạn RAM đệm video của libmpv xuống mức nhẹ
+            for (k, v) in [
+                ("demuxer-max-bytes", "20MiB"),
+                ("demuxer-max-back-bytes", "5MiB"),
+                ("cache-secs", "15"),
+            ] {
+                let k = CString::new(k)?;
+                let v = CString::new(v)?;
+                (f.set_option_string)(h, k.as_ptr(), v.as_ptr());
+            }
             let rc = (f.initialize)(h);
             if rc < 0 {
                 return Err(anyhow!("mpv_initialize failed: {}", err_str(rc)));

@@ -264,10 +264,10 @@ impl Default for Settings {
             ipv4_only: true,
             background_play: true,
             independent_tab_playback: false,
-            ambient_mode: true,
+            ambient_mode: false,
             shorts_in_player: false,
             shorts_autoadvance: false,
-            shorts_preload: 1,
+            shorts_preload: 0,
             shorts_yt_layout: false,
             shorts_edge_nav: true,
             shorts_show_subscribe: true,
@@ -277,7 +277,7 @@ impl Default for Settings {
             controls_shade: "default".into(),
             double_click_fullscreen: true,
             original_audio: true,
-            hover_preview: true,
+            hover_preview: false,
         }
     }
 }
