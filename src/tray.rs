@@ -75,6 +75,8 @@ pub(crate) fn hide(window: &Window) -> bool {
     if QUITTING.replace(false) || !crate::store::settings_snapshot().minimize_to_tray {
         return false;
     }
+    #[cfg(windows)]
+    trim_memory();
     let Some(window) = hwnd(window) else { return false };
     if HIDDEN.get() == Some(window) {
         return true;
@@ -151,5 +153,18 @@ fn menu(window: HWND) -> i32 {
         let _ = DestroyMenu(menu);
         let _ = PostMessageW(Some(window), WM_NULL, WPARAM(0), LPARAM(0));
         command
+    }
+}
+
+//clean ram
+#[cfg(windows)]
+fn trim_memory() {
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GetCurrentProcess() -> isize;
+        fn SetProcessWorkingSetSize(process: isize, min: usize, max: usize) -> i32;
+    }
+    unsafe {
+        SetProcessWorkingSetSize(GetCurrentProcess(), usize::MAX, usize::MAX);
     }
 }
